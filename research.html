@@ -1,234 +1,13 @@
 ---
 layout: default
 title: Research
-description: Research page of Youngmin Park, Ph.D.
+description: Current research projects of Youngmin Park, Ph.D.
 ---
 
-<!-- ===== Floating table of contents — paste anywhere in a page's content ===== -->
-<style>
-  /* ---------- shared ---------- */
-  #floating-toc {
-    font-family: var(--sans, system-ui, -apple-system, "Segoe UI", sans-serif);
-    font-size: 0.8rem;
-    line-height: 1.4;
-    z-index: 60;
-  }
-  #floating-toc .toc-title {
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted, #6b6b66);
-    margin-bottom: 0.6rem;
-  }
-  #floating-toc ul { list-style: none; margin: 0; padding: 0; }
-  #floating-toc li { margin: 0; }
-  #floating-toc a {
-    display: block;
-    color: var(--muted, #6b6b66);
-    text-decoration: none;
-  }
-  #floating-toc a:hover { color: var(--link-hover, #1e3f63); }
-  #floating-toc a.is-active { color: var(--ink, #1c1c1c); }
-
-  /* ---------- desktop: fixed sidebar to the right ---------- */
-  #floating-toc.mode-side {
-    position: fixed;
-    top: 5.5rem;
-    max-height: 75vh;
-    overflow-y: auto;
-  }
-  #floating-toc.mode-side a {
-    padding: 0.22rem 0 0.22rem 0.7rem;
-    border-left: 2px solid var(--rule, #e4e2dc);
-  }
-  #floating-toc.mode-side a.is-active { border-left-color: var(--link, #35608f); }
-  #floating-toc.mode-side .lvl-2 a { padding-left: 1.4rem; }
-  #floating-toc.mode-side .lvl-3 a { padding-left: 2.1rem; font-size: 0.76rem; }
-
-  /* ---------- mobile: bottom sheet ---------- */
-  #floating-toc.mode-sheet {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    max-height: 62vh;
-    overflow-y: auto;
-    padding: 1.1rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
-    background: var(--bg, #fff);
-    border-top: 1px solid var(--rule, #e4e2dc);
-    border-radius: 12px 12px 0 0;
-    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.18);
-    transform: translateY(101%);
-    visibility: hidden;
-    font-size: 0.95rem;
-  }
-  #floating-toc.mode-sheet.is-open { transform: translateY(0); visibility: visible; }
-  #floating-toc.mode-sheet a {
-    padding: 0.62rem 0.2rem;              /* generous tap targets */
-    border-bottom: 1px solid var(--rule-soft, #efede8);
-  }
-  #floating-toc.mode-sheet li:last-child a { border-bottom: 0; }
-  #floating-toc.mode-sheet .lvl-2 a { padding-left: 1rem; }
-  #floating-toc.mode-sheet .lvl-3 a { padding-left: 2rem; font-size: 0.88rem; }
-
-  /* ---------- mobile: launcher button + backdrop ---------- */
-  #toc-fab {
-    position: fixed;
-    right: 1rem;
-    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
-    width: 3rem;
-    height: 3rem;
-    border: 1px solid var(--rule, #e4e2dc);
-    border-radius: 50%;
-    background: var(--bg, #fff);
-    color: var(--ink, #1c1c1c);
-    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.18);
-    cursor: pointer;
-    z-index: 61;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-  }
-  #toc-fab svg { width: 1.15rem; height: 1.15rem; }
-  #toc-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.4);
-    z-index: 59;
-    opacity: 0;
-    visibility: hidden;
-  }
-  #toc-backdrop.is-open { opacity: 1; visibility: visible; }
-
-  h1[id], h2[id], h3[id] { scroll-margin-top: 1.5rem; }
-
-  @media (prefers-reduced-motion: no-preference) {
-    html { scroll-behavior: smooth; }
-    #floating-toc.mode-sheet { transition: transform 220ms ease, visibility 220ms; }
-    #toc-backdrop { transition: opacity 220ms ease, visibility 220ms; }
-  }
-</style>
-
-<div id="toc-backdrop"></div>
-<button id="toc-fab" type="button" aria-expanded="false" aria-controls="floating-toc" aria-label="Table of contents">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-    <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
-    <circle cx="3.5" cy="6" r="1.2" fill="currentColor" stroke="none"/>
-    <circle cx="3.5" cy="12" r="1.2" fill="currentColor" stroke="none"/>
-    <circle cx="3.5" cy="18" r="1.2" fill="currentColor" stroke="none"/>
-  </svg>
-</button>
-
-<nav id="floating-toc" aria-label="On this page">
-  <div class="toc-title">On this page</div>
-  <ul></ul>
-</nav>
-
-<script>
-(function () {
-function initTOC() {
-  var toc      = document.getElementById('floating-toc');
-  var fab      = document.getElementById('toc-fab');
-  var backdrop = document.getElementById('toc-backdrop');
-  var list     = toc.querySelector('ul');
-
-  var heads = Array.prototype.filter.call(
-    document.querySelectorAll('h1, h2, h3'),
-    function (h) { return !toc.contains(h) && h.textContent.trim(); }
-  );
-  if (heads.length < 2) { fab.remove(); toc.remove(); backdrop.remove(); return; }
-
-  var links = [];
-  heads.forEach(function (h, i) {
-    if (!h.id) {
-      h.id = h.textContent.trim().toLowerCase()
-              .replace(/[^\w\s-]/g, '')
-              .replace(/\s+/g, '-')
-              .slice(0, 50) || 'section-' + i;
-    }
-    var li = document.createElement('li');
-    li.className = 'lvl-' + h.tagName.charAt(1);
-    var a = document.createElement('a');
-    a.href = '#' + h.id;
-    a.textContent = h.textContent.trim();
-    li.appendChild(a);
-    list.appendChild(li);
-    links.push(a);
-  });
-
-  /* ---- open / close (sheet mode only) ---- */
-  function openSheet() {
-    toc.classList.add('is-open');
-    backdrop.classList.add('is-open');
-    fab.setAttribute('aria-expanded', 'true');
-  }
-  function closeSheet() {
-    toc.classList.remove('is-open');
-    backdrop.classList.remove('is-open');
-    fab.setAttribute('aria-expanded', 'false');
-  }
-  fab.addEventListener('click', function () {
-    if (toc.classList.contains('is-open')) { closeSheet(); } else { openSheet(); }
-  });
-  backdrop.addEventListener('click', closeSheet);
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeSheet();
-  });
-  links.forEach(function (a) { a.addEventListener('click', closeSheet); });
-
-  /* ---- choose layout mode by available room ---- */
-  var container = document.querySelector('.wrap') || document.body;
-  function place() {
-    var r   = container.getBoundingClientRect();
-    var gap = window.innerWidth - r.right;
-
-    if (gap >= 15 * 16) {                       // room for a sidebar
-      toc.className = 'mode-side';
-      toc.style.left  = (r.right + 32) + 'px';
-      toc.style.width = Math.min(gap - 48, 224) + 'px';
-      fab.style.display = 'none';
-      closeSheet();
-    } else {                                    // narrow: button + sheet
-      var wasOpen = toc.classList.contains('is-open');
-      toc.className = 'mode-sheet' + (wasOpen ? ' is-open' : '');
-      toc.style.left = '';
-      toc.style.width = '';
-      fab.style.display = 'flex';
-    }
-  }
-  place();
-  window.addEventListener('resize', place);
-
-  /* ---- highlight the current section ---- */
-  function spy() {
-    var pos = window.scrollY + 80, current = 0;
-    for (var i = 0; i < heads.length; i++) {
-      var top = heads[i].getBoundingClientRect().top + window.scrollY;
-      if (top <= pos) { current = i; } else { break; }
-    }
-    links.forEach(function (a, i) { a.classList.toggle('is-active', i === current); });
-  }
-  spy();
-  window.addEventListener('scroll', spy, { passive: true });
-}
-
-// The snippet may sit above the page's headings, so wait until the whole
-// document is parsed before looking for them.
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initTOC);
-} else {
-  initTOC();
-}
-})();
-</script>
-<!-- ===== end floating table of contents ===== -->
+{% include toc.html %}
 
 <h1 class="page-title">Research</h1>
-
-Click <a href="https://docs-yp.s3.us-east-1.amazonaws.com/park_cv.pdf">here</a> for an up-to-date CV.
-<hr />
+<p class="lede">Summaries of my current projects. For a full publication list, see my <a href="{{ '/cv.html' | relative_url }}">CV</a>.</p>
 
 <div class="interests">
   <div>
@@ -254,112 +33,54 @@ Click <a href="https://docs-yp.s3.us-east-1.amazonaws.com/park_cv.pdf">here</a> 
   </div>
 </div>
 
-<section>
-  <h2>In Preparation</h2>
-  <ol class="pubs">
-    <li><span class="me">Park, Y.</span>, "The Effects of Linear Heterogeneity on the Phase-locking of Alpha Rhythms."</li>
-    <li>Holmlund, V., Bailey-Feliciano, B., Adams, K., Pan, J., Ramirez-Zuniga, I., <span class="me">Park, Y.</span> "The Effects of Hematopoiesis on Chronic Critical Illness Following Sepsis."
-    <li><span class="me">Park, Y.</span>, Fai, T.G. "Mean First Passage Time of Vesicle Translocation in Dendritic Spines."  (2026, submitted)</li>
-    <li>Wang, J., <span class="me">Park, Y.</span>, Morsky, B., "Synchronized Disease and Behavioral Dynamics in Weakly Coupled Populations."  (2026, submitted).</li>
-  </ol>
+<section class="project">
+  <h2>Strongly Coupled Oscillators</h2>
+  <p>
+    Rhythms such as neural spiking and circadian cycles come from oscillators that influence one another. Classic theory reduces each oscillator to a single phase variable, but assumes that the interactions are weak and the oscillators are nearly identical. I develop reduction methods that go beyond both assumptions. They predict when oscillators lock together, including n:m locking, where one completes n cycles in the time the other completes m, and how groups of three or more interact. With Dan Wilson, I am also working on reduced descriptions of systems near slow manifolds.
+  </p>
+  <figure class="project-figure">
+    <img src="{{ '/img/research/phase_plane.png' | relative_url }}" width="1000" height="750" alt="Four panels: repeated voltage spikes over time, the matching sawtooth phase over time, the spike cycle as a closed loop in the plane of V and w, and the same cycle as a circle with angle theta.">
+    <figcaption>Reducing a spiking neuron (the Morris&ndash;Lecar model) to a phase. (a) Voltage over time. (b) The corresponding phase. (c) The same spikes as a closed loop, with dots equally spaced in time. (d) The phase model, where position on a circle replaces the full dynamics. From <a href="https://arxiv.org/abs/1707.05713">Park, Heitmann, and Ermentrout (2017)</a>.</figcaption>
+  </figure>
+  <ul class="project-papers">
+    <li>n:m phase-locking, SIADS (2026) <span class="refs"><a href="https://arxiv.org/abs/2409.14566">Preprint</a><a href="https://github.com/youngmp/nm">Code</a></span></li>
+    <li>N-body interactions, SIADS (2024) <span class="refs"><a href="https://epubs.siam.org/doi/10.1137/23M1594182">Paper</a><a href="https://arxiv.org/abs/2308.07425">Preprint</a><a href="https://github.com/youngmp/nbody">Code</a></span></li>
+    <li>High-order coupling functions, SIADS (2021) <span class="refs"><a href="https://epubs.siam.org/doi/abs/10.1137/20M1371208">Paper</a><a href="https://arxiv.org/abs/2010.01194">Preprint</a><a href="https://github.com/youngmp/strongcoupling">Code</a></span></li>
+  </ul>
 </section>
 
-<section>
-  <h2>Peer-Reviewed Publications</h2>
-  <ol class="pubs">
-    <li>
-      <span class="me">Park, Y.</span>, "n:m Phase-Locking of Heterogeneous and Strongly Coupled Oscillators." <span class="venue">SIADS</span>(2026, In press).
-      <span class="refs"><a href="https://arxiv.org/abs/2409.14566">arXiv</a><a href="https://github.com/youngmp/nm">Code</a></span>
-    </li>
-    <li>
-      <span class="me">Park, Y.</span>, Wilson, D. "N-Body Interactions of Strongly Coupled Oscillators." <span class="venue">SIADS 23.2</span> (2024).
-      <span class="refs"><a href="https://epubs.siam.org/doi/10.1137/23M1594182">Link</a><a href="https://arxiv.org/abs/2308.07425">arXiv</a><a href="https://github.com/youngmp/nbody">Code</a></span>
-    </li>
-    <li>
-      <span class="me">Park, Y.</span>, Leduc, C., Etienne-Manneville, S., Portet, S. "Models of vimentin organization under actin-driven transport." <span class="venue">Physical Review E 107.5</span> (2023, Editor's Suggestion).
-      <span class="refs"><a href="https://doi.org/10.1103/PhysRevE.107.054408">Link</a><a href="https://arxiv.org/abs/2209.02780">arXiv</a><a href="https://github.com/youngmp/retrograde_flow_models">Code</a></span>
-    </li>
-    <li>
-      <span class="me">Park, Y.</span>, Singh, P., Fai, T.G. "Coarse-grained Stochastic Model of Myosin-Driven Vesicles into Dendritic Spines." <span class="venue">SIAM Journal on Applied Mathematics 82.3</span> (2022).
-      <span class="refs"><a href="https://doi.org/10.1137/21M1434180">Link</a><a href="https://arxiv.org/abs/2107.07597">arXiv</a><a href="https://github.com/youngmp/NoisyMotors">Code</a></span>
-    </li>
-    <li>
-      Fai, T.G., <span class="me">Park, Y.</span> "Global asymptotic stability of an active disassembly model of flagellar length control." <span class="venue">Journal of Mathematical Biology 84.8</span> (2022).
-      <span class="refs"><a href="https://link.springer.com/article/10.1007/s00285-021-01709-9">Link</a><a href="https://arxiv.org/abs/2010.08163">arXiv</a><a href="https://github.com/thomasgfai/StabilityFlagellarLengths">Code</a></span>
-    </li>
-    <li>
-      <span class="me">Park, Y.</span>, Wilson, D. "High-Order Accuracy Computation of Coupling Functions for Strongly Coupled Oscillators." <span class="venue">SIAM Journal on Applied Dynamical Systems 20.3</span> (2021).
-      <span class="refs"><a href="https://epubs.siam.org/doi/abs/10.1137/20M1371208">Link</a><a href="https://arxiv.org/abs/2010.01194">arXiv</a><a href="https://github.com/youngmp/strongcoupling">Code</a></span>
-    </li>
-    <li>
-      <span class="me">Park, Y.</span>, Fai, T.G. "The Dynamics of Vesicles Driven Into Closed Constrictions." <span class="venue">Bulletin of Mathematical Biology 82.141</span> (2020).
-      <span class="refs"><a href="https://link.springer.com/article/10.1007/s11538-020-00820-0">Link</a><a href="https://arxiv.org/abs/2004.05129">arXiv</a><a href="https://github.com/youngmp/park_fai_2020">Code</a></span>
-    </li>
-    <li>
-      <span class="me">Park, Y.</span>, Geffen, M.N. "A Circuit Model of Auditory Cortex." <span class="venue">PLOS Computational Biology 17.6</span> (2020).
-      <span class="refs"><a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008016">Link</a><a href="https://www.biorxiv.org/content/10.1101/626358v3">bioRxiv</a><a href="https://github.com/geffenlab/park_geffen">Code</a></span>
-    </li>
-    <li>
-      Ermentrout, G.B., <span class="me">Park, Y.</span>, Wilson, D. "Recent advances in coupled oscillator theory." <span class="venue">Philosophical Transactions A 377</span> (2019).
-      <span class="refs"><a href="https://royalsocietypublishing.org/doi/full/10.1098/rsta.2019.0092">Link</a><a href="https://arxiv.org/abs/2001.10620">arXiv</a><a href="https://github.com/youngmp/ermentrout_park_wilson_2019">Code</a></span>
-    </li>
-    <li>
-      <span class="me">Park, Y.</span>, Ermentrout, G.B. "A Multiple Timescales Approach to Bridging Spiking- and Population-level Dynamics." <span class="venue">Chaos 28.8</span> (2018).
-      <span class="refs"><a href="https://aip.scitation.org/doi/10.1063/1.5029841">Link</a><a href="https://arxiv.org/abs/1808.05148">arXiv</a><a href="https://github.com/youngmp/park_ermentrout_chaos_2018">Code</a></span>
-    </li>
-    <li>
-      <span class="me">Park, Y.</span>, Ermentrout, G.B. "Scalar Reduction of a Neural Field Model with Spike Frequency Adaptation." <span class="venue">SIADS 17.1</span> (2018).
-      <span class="refs"><a href="https://epubs.siam.org/doi/abs/10.1137/17M1140868">Link</a><a href="https://arxiv.org/abs/1801.06168">arXiv</a><a href="https://github.com/youngmp/park_and_ermentrout_2017">Code</a></span>
-    </li>
-    <li>
-      <span class="me">Park, Y.</span>, Shaw, K.M., Chiel, H.J., Thomas, P.J. "The Infinitesimal Phase Response Curve of Oscillators in Piecewise Smooth Dynamical Systems." <span class="venue">EJAM</span> (2018).
-      <span class="refs"><a href="https://doi.org/10.1017/S0956792518000128">Link</a><a href="http://arxiv.org/abs/1603.03503">arXiv</a><a href="https://github.com/youngmp/pwl_iprc">Code</a></span>
-    </li>
-    <li>
-      <span class="me">Park, Y.</span>, Ermentrout, G.B. "Weakly Coupled Oscillators in a Slowly Varying World." <span class="venue">Springer Journal of Computational Neuroscience 40.3</span> (2016).
-      <span class="refs"><a href="http://link.springer.com/article/10.1007/s10827-016-0596-6">Link</a><a href="http://arxiv.org/abs/1603.02406">arXiv</a><a href="https://github.com/youngmp/park_and_ermentrout_2016">Code</a></span>
-    </li>
-    <li>
-      Shaw, K.M., <span class="me">Park, Y-M</span>, Chiel, H.J., Thomas, P.J. "Phase Resetting in an Asymptotically Phaseless System: On the Phase Response of Limit Cycles Verging on a Heteroclinic Orbit." <span class="venue">SIAM Journal on Applied Dynamical Systems 11.1</span> (2012).
-      <span class="refs"><a href="http://epubs.siam.org/doi/abs/10.1137/110828976">Link</a><a href="http://arxiv.org/abs/1103.5647">arXiv</a><a href="https://github.com/CWRUChielLab/Shaw_et_al_2012_code">Code</a></span>
-    </li>
-  </ol>
+<section class="project">
+  <h2>Vesicle Transport in Dendritic Spines</h2>
+  <p>
+    Dendritic spines are small compartments that help neurons pass signals to one another. Molecular motors pull vesicles through the narrow neck of a spine, and opposing groups of motors can make a vesicle reverse direction at random. With Thomas Fai, I build stochastic models of this tug-of-war and simplify them enough to compute the probability that a vesicle gets through and how long it takes. We find that thinner spines can greatly reduce the chance of getting through, and that changes in motor properties can compensate only up to a point.
+  </p>
+  <figure class="project-figure">
+    <img src="{{ '/img/research/agent_example.png' | relative_url }}" width="2400" height="900" alt="Two panels over one second: vesicle velocity jumping between about plus and minus 120 nanometers per second, and vesicle position rising and falling as the velocity changes sign.">
+    <figcaption>One simulated vesicle driven by individual motors. (A) The velocity switches at random between two preferred values (gray lines, the quasi-steady states, QSS). (B) The resulting position. From <a href="https://doi.org/10.1137/21M1434180">Park, Singh, and Fai (2022)</a>.</figcaption>
+  </figure>
+  <ul class="project-papers">
+    <li>Mean first passage time, SIALS (2026, accepted) <span class="refs"><a href="https://arxiv.org/abs/2510.21567">Preprint</a></span></li>
+    <li>Coarse-grained stochastic model, SIAP (2022) <span class="refs"><a href="https://doi.org/10.1137/21M1434180">Paper</a><a href="https://arxiv.org/abs/2107.07597">Preprint</a><a href="https://github.com/youngmp/NoisyMotors">Code</a></span></li>
+    <li>Vesicles in closed constrictions, Bull. Math. Biol. (2020) <span class="refs"><a href="https://link.springer.com/article/10.1007/s11538-020-00820-0">Paper</a><a href="https://arxiv.org/abs/2004.05129">Preprint</a><a href="https://github.com/youngmp/park_fai_2020">Code</a></span></li>
+  </ul>
 </section>
 
-<section>
-<h2>Undergraduate Journals</h2>
-  <ol class="pubs">
-    <li>
-      Bailey-Feliciano, B., VanVeckhoven, G.W., Pan, J.,  <span class="me">Park, Y.</span> "A Mathematical Model of Hematopoiesis in Systemic Infection." <span class="venue">UF Journal for Undergraduate Research</span>, (2026).
-      <span class="refs"><a href="">Link</a><a href="https://arxiv.org/abs/2509.25485">arXiv</a><a href="https://github.com/biodesign-laboratory/hema_model">Code</a></span>
-    </li>
-    <li>
-      Close, B., Rhodes, J., Silverman, C.,  <span class="me">Park, Y.</span>  "Using Differential Equations to Model Heavy Metal Bioaccumulation as part of SCUDEM IX Challenge."  <span class="venue">UF Journal for Undergraduate Research</span>, (2025).
-      <span class="refs"><a href="https://journals.flvc.org/UFJUR/article/view/138772">Link</a><a href="https://www.researchgate.net/publication/397318062_Using_Differential_Equations_to_Model_Heavy_Metal_Bioaccumulation_as_part_of_SCUDEM_IX_Challenge">arXiv</a><!--<a href="https://github.com/biodesign-laboratory/hema_model">Code</a></span>-->
-    </li>
-  </ol>
+<section class="project">
+  <h2>Sepsis and Hematopoiesis</h2>
+  <p>
+    Some sepsis patients survive the initial infection but remain critically ill, with inflammation that does not resolve. With Jing Pan's group and student collaborators, I model how the immune response interacts with hematopoiesis, the production of blood and immune cells from stem cells. In our model, a maladaptive stem cell response to infection is enough to produce persistent inflammation like that seen in these patients. We are now studying the bifurcations and mechanisms behind persistent inflammation and immunosuppression, and using virtual patients to explore outcomes.
+  </p>
+  <ul class="project-papers">
+    <li>Hematopoiesis in systemic infection, UF Journal for Undergraduate Research (2026) <span class="refs"><a href="https://journals.flvc.org/UFJUR/article/view/141426">Paper</a><a href="https://arxiv.org/abs/2509.25485">Preprint</a><a href="https://github.com/biodesign-laboratory/hema_model">Code</a></span></li>
+  </ul>
 </section>
 
-<section>
-  <h2>Book Chapters</h2>
-  <ol class="pubs">
-    <li>
-      <span class="me">Park, Y.</span>, Heitmann, S., Ermentrout, G.B. "The Utility of Phase Models in Studying Neural Synchronization." Chapter in <span class="venue">Computational Models of Brain and Behavior</span>, Wiley-Blackwell (2017), 493&ndash;504.
-      <span class="refs"><a href="http://onlinelibrary.wiley.com/book/10.1002/9781119159193">Link</a><a href="https://arxiv.org/abs/1707.05713">arXiv</a><a href="https://github.com/youngmp/park_heitmann_ermentrout_wiley_2018">Code</a></span>
-    </li>
-  </ol>
-</section>
-
-<section>
-  <h2>Theses</h2>
-  <ol class="pubs">
-    <li>
-      <span class="me">Park, Y.</span>, "Dimension Reduction of Neural Models Across Multiple Spatio-temporal Scales" (2018). PhD Thesis, University of Pittsburgh. Advisor: G. Bard Ermentrout.
-      <span class="refs"><a href="https://github.com/youngmp/ms_cwru">Code</a></span>
-    </li>
-    <li>
-      <span class="me">Park, Y.</span>, "Infinitesimal Phase Response Curves for Piecewise Smooth Dynamical Systems" (2013). MS Thesis, Case Western Reserve University. Advisor: Peter J. Thomas.
-      <span class="refs"><a href="https://docs-yp.s3.amazonaws.com/yxp30-thesis-formatted-for-binding.pdf">Link</a><a href="https://github.com/youngmp/ms_cwru">Code</a></span>
-    </li>
-  </ol>
+<section class="project">
+  <h2>Coupled Disease and Behavioral Dynamics</h2>
+  <p>
+    Infection levels and social norms shape decisions to vaccinate, and those decisions change how a disease spreads. This feedback can produce repeated waves of infection. With Bryce Morsky and J. Wang, I treat two populations as weakly coupled oscillators and ask when their waves line up. Social influence alone can synchronize outbreaks, even when no infection passes between the populations. When people respond very strongly to costs and benefits, waves that alternate between the populations can also be stable.
+  </p>
+  <ul class="project-papers">
+    <li>Synchronized disease and behavioral dynamics (2026, submitted) <span class="refs"><a href="https://arxiv.org/abs/2604.14483">Preprint</a><a href="https://github.com/xxwang16/NID">Code</a></span></li>
+  </ul>
 </section>
