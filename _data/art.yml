@@ -1,0 +1,306 @@
+# Pieces on the Art page, in display order (newest first).
+#
+# To add one:
+#   1. Put the full image in img/art/ and a copy about 520-750 px wide in img/art/thumbs/<id>.jpg
+#   2. Copy an entry below to the top and edit it.
+#
+# id      short unique name; the piece's link is /art.html#<id>, so avoid changing it later
+# kind    people, animals, places or ceramics (used by the filter buttons)
+# width, height   size of the full image in pixels (keeps the layout from jumping)
+
+- id: sopris
+  file: sopris.jpg
+  title: "Mount Sopris"
+  year: 2024
+  kind: places
+  width: 1067
+  height: 800
+  caption: "Mount Sopris, requested by my friend Jeff Andrews, an astronomer. Pencil and fineliner on paper. 2024"
+
+- id: diana
+  file: diana.jpg
+  title: "Diana"
+  year: 2024
+  kind: people
+  width: 643
+  height: 800
+  caption: "Diana, my friend, a monkey neuroscientist. Pencil on paper. 2024"
+
+- id: bambam
+  file: bambam.jpg
+  title: "Bambam"
+  year: 2024
+  kind: animals
+  width: 1067
+  height: 800
+  caption: "Bambam, my friend Kelly's cat. Pencil on paper. 2024"
+
+- id: don
+  file: don.jpg
+  title: "Don"
+  year: 2024
+  kind: people
+  width: 1280
+  height: 774
+  caption: "Don, my friend Lana's late father. Pencil on paper. 2024"
+
+- id: bitsy
+  file: bitsy.jpg
+  title: "Bitsy"
+  year: 2024
+  kind: animals
+  width: 600
+  height: 800
+  caption: "Bitsy. Pencil on paper. 2024"
+
+- id: sam
+  file: sam.jpg
+  title: "Sam"
+  year: 2024
+  kind: animals
+  width: 600
+  height: 800
+  caption: "Sam. Pencil on paper. 2024"
+
+- id: joe-essa
+  file: joe-essa.jpg
+  title: "Joe and Essa"
+  year: 2024
+  kind: people
+  width: 1067
+  height: 800
+  caption: "My dear friends Joe and Essa. Pencil on paper. 2024"
+
+- id: margaret
+  file: margaret.jpg
+  title: "Margaret Somers"
+  year: 2024
+  kind: people
+  width: 1067
+  height: 800
+  caption: "Margaret, a superstar staff member of the UF Mathematics Department who loves country music. Pencil on paper. 2024"
+
+- id: vito
+  file: vito.jpg
+  title: "Vito"
+  year: 2023
+  kind: animals
+  width: 600
+  height: 800
+  caption: "Vito, Carol's dog. Pencil on paper. 2023"
+
+- id: rocky
+  file: rocky.jpg
+  title: "Rocky"
+  year: 2023
+  kind: animals
+  width: 600
+  height: 800
+  caption: "Rocky, Dana's cat. Missing since Summer 2023. Pencil on paper. 2023"
+
+- id: kristin
+  file: kristin.jpg
+  title: "Kristin"
+  year: 2023
+  kind: people
+  width: 600
+  height: 800
+  caption: "Kristin. Pencil on paper. 2023"
+
+- id: torvi
+  file: torvi.jpg
+  title: "Torvi"
+  year: 2023
+  kind: animals
+  width: 1067
+  height: 800
+  caption: "Torvi, Kristin's cat. Pencil on paper. 2023"
+
+- id: sundance
+  file: sundance.jpg
+  title: "Sundance"
+  year: 2023
+  kind: animals
+  width: 1067
+  height: 800
+  caption: "Sundance, Sara's cat. Pencil on paper. 2023"
+
+- id: beans
+  file: beans.jpg
+  title: "Beans"
+  year: 2023
+  kind: animals
+  width: 600
+  height: 800
+  caption: "Beans, Meredith's cat. Pencil on paper. 2023"
+
+- id: kiki
+  file: kiki.jpg
+  title: "Kiki"
+  year: 2023
+  kind: animals
+  width: 600
+  height: 800
+  caption: "Kiki, Stephanie's cat. Pencil on paper. 2023"
+
+- id: janna
+  file: janna.jpg
+  title: "Janna"
+  year: 2022
+  kind: people
+  width: 1068
+  height: 800
+  caption: "Janna. Pencil on paper. 2022"
+
+- id: ankylosaurus
+  file: ankylosaurus.jpg
+  title: "Ankylosaurus"
+  year: 2022
+  kind: animals
+  width: 1067
+  height: 800
+  caption: "Ankylosaurus. Pencil on paper. 2022"
+
+- id: sky
+  file: sky.jpg
+  title: "Sky"
+  year: 2022
+  kind: animals
+  width: 1067
+  height: 800
+  caption: "Sky, Dan and Sam's aussie. Pencil on paper. 2022"
+
+- id: squirrel
+  file: squirrel.jpg
+  title: "Squirrel"
+  year: 2022
+  kind: animals
+  width: 1067
+  height: 800
+  caption: "Squirrel. Pencil on paper. 2022"
+
+- id: mars
+  file: mars.jpg
+  title: "Mars"
+  year: 2022
+  kind: animals
+  width: 1067
+  height: 800
+  caption: "Mars, Vic's cat. Pencil on paper. 2022"
+
+- id: self-portrait
+  file: self-portrait.jpg
+  title: "Self portrait"
+  year: 2022
+  kind: people
+  width: 627
+  height: 800
+  caption: "Self portrait. Pencil on paper. 2022"
+
+- id: bat-1
+  file: bat-1.jpg
+  title: "Bat"
+  year: 2021
+  kind: animals
+  width: 600
+  height: 800
+  caption: "Bat. Pencil on paper. 2021"
+
+- id: bat-2
+  file: bat-2.jpg
+  title: "Bat"
+  year: 2021
+  kind: animals
+  width: 1067
+  height: 800
+  caption: "Bat. Pencil on paper. 2021"
+
+- id: fennec-fox
+  file: fennec-fox.jpg
+  title: "Fennec fox"
+  year: 2021
+  kind: animals
+  width: 1067
+  height: 800
+  caption: "Fennec fox. Pencil on paper. 2021"
+
+- id: barred-owl
+  file: barred-owl.jpg
+  title: "Barred owl"
+  year: 2021
+  kind: animals
+  width: 1067
+  height: 800
+  caption: "Barred owl. Pencil on paper. 2021"
+
+- id: hummingbird
+  file: hummingbird.jpg
+  title: "Hummingbird"
+  year: 2021
+  kind: animals
+  width: 800
+  height: 800
+  caption: "Hummingbird. Pencil on paper. 2021"
+
+- id: conure
+  file: conure.jpg
+  title: "Conure"
+  year: 2021
+  kind: animals
+  width: 800
+  height: 800
+  caption: "Conure. Pencil on paper. 2021. This sketch marks a return to drawing after a 3-year hiatus thanks to encouragements from my kind friend Sarah."
+
+- id: palma
+  file: palma.png
+  title: "Palma de Mallorca"
+  year: 2018
+  kind: places
+  width: 1067
+  height: 800
+  caption: "Palma de Mallorca. Digital. 2018"
+
+- id: bowl
+  file: bowl.jpg
+  title: "Porcelain bowl"
+  year: 2017
+  kind: ceramics
+  width: 1067
+  height: 800
+  caption: "Bowl. Porcelain. Gifted to Abby. 2017"
+
+- id: berlin
+  file: berlin.png
+  title: "Old train station in Berlin"
+  year: 2017
+  kind: places
+  width: 1155
+  height: 800
+  caption: "An old train station in Berlin. Digital. 2017"
+
+- id: cat-sketch
+  file: cat-sketch.png
+  title: "Cat practice sketch"
+  year: 2017
+  kind: animals
+  width: 1067
+  height: 800
+  caption: "Cat practice sketch. Digital. 2017"
+
+- id: cup
+  file: cup.jpg
+  title: "Porcelain cup"
+  year: 2017
+  kind: ceramics
+  width: 600
+  height: 800
+  caption: "Cup. Porcelain. 2017"
+
+- id: vase
+  file: vase.jpg
+  title: "Porcelain vase"
+  year: 2016
+  kind: ceramics
+  width: 596
+  height: 800
+  caption: "Vase. Porcelain. Gifted to Mary. 2016"
