@@ -200,10 +200,12 @@ li { margin-bottom: 0.35rem; }
 
 /* ---- Research projects ---- */
 .project-figure { margin: 1.5rem 0; }
+/* Each image's width attribute sets its natural size; it only shrinks from there. */
 .project-figure img {
   display: block;
-  width: 100%;
+  max-width: 100%;
   height: auto;
+  margin: 0 auto;
   padding: 0.75rem;
   background: #ffffff;                  /* figures have black text, so keep white in dark mode */
   border: 1px solid var(--rule);
