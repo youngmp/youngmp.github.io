@@ -1,7 +1,9 @@
 - title: Home
   url: /index.html
-- title: Research/CV
+- title: Research
   url: /research.html
+- title: CV
+  url: /cv.html
 - title: Teaching
   url: /teaching.html
 - title: Art

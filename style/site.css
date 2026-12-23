@@ -11,8 +11,8 @@
   --rule-soft: #efede8;
   --link: #35608f;
   --link-hover: #1e3f63;
-  --chip-bg: #f4f2ec;
-  --chip-ink: #55606b;
+  --chip-bg: #dfe9f4;
+  --chip-ink: #274b73;
 
   --serif: Charter, "Bitstream Charter", Georgia, Cambria, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -27,8 +27,8 @@
     --rule-soft: #23262c;
     --link: #7fa8d4;
     --link-hover: #a9c6e6;
-    --chip-bg: #23262c;
-    --chip-ink: #a7b0ba;
+    --chip-bg: #29394d;
+    --chip-ink: #b9d2ec;
   }
 }
 
@@ -177,7 +177,7 @@ li { margin-bottom: 0.35rem; }
 .pubs .me { font-weight: 700; }
 .pubs .venue { font-style: italic; }
 
-/* Reference link chips: [ arXiv ] [ Code ] */
+/* Reference link chips: [ Paper ] [ Preprint ] [ Code ] */
 .refs { margin-left: 0.15rem; }
 .refs a {
   display: inline-block;
@@ -188,8 +188,8 @@ li { margin-bottom: 0.35rem; }
   text-decoration: none;
   color: var(--chip-ink);
   background: var(--chip-bg);
-  border-radius: 4px;
-  padding: 0.08rem 0.4rem;
+  border-radius: 6px;
+  padding: 0.1rem 0.5rem;
   margin: 0.15rem 0.25rem 0 0;
   white-space: nowrap;
 }
@@ -197,6 +197,25 @@ li { margin-bottom: 0.35rem; }
   color: var(--bg);
   background: var(--link);
 }
+
+/* ---- Research projects ---- */
+.project-figure { margin: 1.5rem 0; }
+.project-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0.75rem;
+  background: #ffffff;                  /* figures have black text, so keep white in dark mode */
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.project-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.project-papers { list-style: none; padding: 0; margin: 1rem 0 0; font-size: 0.98rem; }
 
 /* ---- Teaching table ---- */
 .courses { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
